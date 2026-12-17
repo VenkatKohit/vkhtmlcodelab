@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGCSE ICT Live HTML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <div>
+        <h1>IGCSE ICT Live HTML Studio <span class="badge">0417</span></h1>
+        <p class="subtitle">Dreamweaver-style Split View Editor</p>
+      </div>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn" data-mode="code">&lt;/&gt; Code</button>
+      <button class="mode-btn active" data-mode="split">◫ Split</button>
+      <button class="mode-btn" data-mode="design">◎ Design</button>
+    </div>
+  </header>
+
+  <!-- Action Toolbar -->
+  <div class="action-bar">
+    <label for="templateSelect" class="bar-label">Template:</label>
+    <select id="templateSelect">
+      <option value="basic">1. Basic HTML5 Structure</option>
+      <option value="text">2. Headings, Formatting &amp; Entities</option>
+      <option value="links">3. Hyperlinks, Anchors &amp; Mailto</option>
+      <option value="lists">4. Ordered, Unordered &amp; Nested Lists</option>
+      <option value="tables">5. Tables (Colspan / Rowspan)</option>
+      <option value="media">6. Images, Audio &amp; Video</option>
+      <option value="forms">7. HTML Forms &amp; Input Types</option>
+      <option value="semantic">8. Semantic HTML5 &amp; Layers</option>
+      <option value="cssBox">9. CSS Selectors, Classes &amp; Box Model</option>
+      <option value="completeRef">10. Complete HTML5 Reference</option>
+      <option value="cssComplete">11. CSS Link States, Lists, Tables &amp; Backgrounds</option>
+    </select>
+    <button id="resetBtn" class="btn-secondary">↻ Reset</button>
+    <button id="checkBtn" class="btn-secondary">✓ Check HTML</button>
+    <button id="undoBtn" class="btn-secondary" title="Undo">↩</button>
+    <button id="redoBtn" class="btn-secondary" title="Redo">↪</button>
+    <button id="formatBtn" class="btn-secondary" title="Auto-indent code">✨ Format</button>
+    <button id="zoomOutBtn" class="btn-secondary" title="Decrease font size">A-</button>
+    <button id="zoomInBtn" class="btn-secondary" title="Increase font size">A+</button>
+    <button id="cheatBtn" class="btn-secondary" title="IGCSE ICT Cheat Sheet">📘 Cheat Sheet</button>
+    <button id="printBtn" class="btn-secondary" title="Print or Save Preview as PDF">🖨 Print</button>
+    <button id="downloadBtn" class="btn-primary">↓ Download .html</button>
+    <button id="downloadCssBtn" class="btn-secondary">↓ Download .css</button>
+    <button id="themeBtn" class="btn-icon" title="Toggle Light/Dark Mode">☀</button>
+    <span id="saveStatus" class="save-status">Saved locally</span>
+  </div>
+
+  <!-- Quick Insert Tag Bar -->
+  <div class="tag-bar">
+    <span class="bar-label">INSERT TAG:</span>
+    <button class="tag-btn" data-tag="<h1></h1>">&lt;h1&gt;</button>
+    <button class="tag-btn" data-tag="<h2></h2>">&lt;h2&gt;</button>
+    <button class="tag-btn" data-tag="<h3></h3>">&lt;h3&gt;</button>
+    <button class="tag-btn" data-tag="<h4></h4>">&lt;h4&gt;</button>
+    <button class="tag-btn" data-tag="<p></p>">&lt;p&gt;</button>
+    <button class="tag-btn" data-tag='<a href="https://" target="_blank">Link</a>'>&lt;a href&gt;</button>
+    <button class="tag-btn" data-tag='<img src="" alt="" width="300">'>&lt;img src&gt;</button>
+    <button class="tag-btn" data-tag="<table>\n  <tr>\n    <th>Header</th>\n  </tr>\n  <tr>\n    <td>Data</td>\n  </tr>\n</table>">&lt;table&gt;</button>
+    <button class="tag-btn" data-tag="<tr><td></td></tr>">&lt;tr&gt;&lt;td&gt;</button>
+    <button class="tag-btn" data-tag="<ul>\n  <li>Item</li>\n</ul>">&lt;ul&gt;</button>
+    <button class="tag-btn" data-tag="<ol>\n  <li>Item</li>\n</ol>">&lt;ol&gt;</button>
+    <button class="tag-btn" data-tag="<div>\n  \n</div>">&lt;div&gt;</button>
+    <button class="tag-btn" data-tag="<style>\n  \n</style>">&lt;style&gt;</button>
+    <button class="tag-btn" data-tag="<!-- comment -->">&lt;!-- --&gt;</button>
+  </div>
+
+  <!-- Error Checker Banner -->
+  <div id="checkPanel" class="check-panel hidden"></div>
+
+  <!-- Main Workspace -->
+  <main id="workspace" class="split">
+    <!-- Left Editor Pane -->
+    <section class="editor-pane">
+      <div class="pane-header">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="html"><span class="dot html-dot"></span>index.html</button>
+          <button class="tab-btn" data-tab="css"><span class="dot css-dot"></span>style.css</button>
+        </div>
+        <span class="hint">Tab inserts 2 spaces</span>
+      </div>
+      <div class="editor-body">
+        <div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div>
+        <div class="code-stage">
+          <pre id="highlightLayer" class="highlight-layer" aria-hidden="true"><code id="highlightCode"></code></pre>
+          <textarea id="htmlEditor" class="code-input" spellcheck="false" placeholder="Type your HTML here..."></textarea>
+          <textarea id="cssEditor" class="code-input hidden" spellcheck="false" placeholder="Type your CSS here..."></textarea>
+        </div>
+        <div id="tagSuggestions" class="suggestions hidden"></div>
+      </div>
+    </section>
+
+    <!-- Drag Resizer -->
+    <div id="resizer" class="resizer" title="Drag to resize"></div>
+
+    <!-- Right Preview Pane -->
+    <section class="preview-pane">
+      <div class="pane-header preview-header">
+        <div class="win-controls">
+          <span class="win-dot red"></span>
+          <span class="win-dot yellow"></span>
+          <span class="win-dot green"></span>
+        </div>
+        <div class="address-bar">🔒 <span>preview.html</span></div>
+        <div class="device-switch">
+          <button class="device-btn active" data-device="desktop">🖥 Desktop</button>
+          <button class="device-btn" data-device="mobile">📱 Mobile</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <div id="iframeWrapper" class="iframe-wrapper desktop">
+          <iframe id="previewFrame" title="Live Preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide-out Cheat Sheet -->
+    <aside id="cheatDrawer" class="cheat-drawer hidden">
+      <div class="cheat-header">
+        <h3>IGCSE ICT (0417) Cheat Sheet</h3>
+        <button id="closeCheatBtn" class="check-close" title="Close">✕</button>
+      </div>
+      <div class="cheat-content">
+        <h4>Table Spanning</h4>
+        <p><code>colspan="2"</code> merges columns horizontally.<br><code>rowspan="2"</code> merges rows vertically.</p>
+        <h4>Link Targets</h4>
+        <ul>
+          <li><code>_blank</code> — new tab</li>
+          <li><code>_self</code> — same tab</li>
+          <li><code>_parent</code> — parent frame</li>
+          <li><code>_top</code> — full window</li>
+        </ul>
+        <h4>CSS Selector Priority</h4>
+        <p><code>#id</code> &gt; <code>.class</code> &gt; <code>element</code></p>
+        <h4>Link Pseudo-Classes (LVHA)</h4>
+        <p><code>a:link</code> → <code>a:visited</code> → <code>a:hover</code> → <code>a:active</code></p>
+        <h4>Common HTML Entities</h4>
+        <p><code>&amp;copy;</code> © | <code>&amp;lt;</code> &lt; | <code>&amp;gt;</code> &gt; | <code>&amp;amp;</code> &amp; | <code>&amp;nbsp;</code> space</p>
+        <h4>Relative vs. Absolute Paths</h4>
+        <p>Relative: <code>style.css</code> or <code>images/logo.png</code> (same folder / subfolder).<br>Absolute: <code>https://example.com/page.html</code> (full web URL).</p>
+        <h4>Font-Family Fallbacks</h4>
+        <p>List fonts from most specific to generic:<br><code>font-family: "Times New Roman", Times, serif;</code></p>
+
+        <h4>Multiple Classes</h4>
+        <p>Separate classes with a space:<br><code>&lt;p class="highlight center-text"&gt;</code></p>
+
+        <h4>Obsolete HTML (Avoid in 0417)</h4>
+        <p>Do not use <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>bgcolor</code>, or <code>align</code> — apply colors, fonts, and alignment in CSS instead.</p>
+    </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>Design and Developed by <strong>Venkat</strong></span>
+    <span id="editorStats" class="editor-stats">Lines: 1 | Chars: 0 | Tags: 0</span>
+  </footer>
+
+  <script src="templates.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
